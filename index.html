@@ -1,49 +1,1018 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Мой сайт</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: #0f1220;
-    color: #e8ecf5;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
-  .card {
-    max-width: 640px;
-    text-align: center;
-    background: linear-gradient(160deg, #1b2038, #12162a);
-    border: 1px solid #2a3355;
-    border-radius: 20px;
-    padding: 48px 32px;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
-  }
-  h1 { font-size: 32px; margin-bottom: 16px; letter-spacing: -0.5px; }
-  p { color: #9aa6c4; font-size: 17px; line-height: 1.6; margin-bottom: 12px; }
-  .tag {
-    display: inline-block;
-    margin-top: 24px;
-    padding: 8px 16px;
-    border-radius: 999px;
-    background: #2a3355;
-    color: #8fa8ff;
-    font-size: 14px;
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КВАДРАТ — Ремонт квартир по фиксированной смете и срокам</title>
+    <!-- Шрифт Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        arch: {
+                            bg: '#FAFAFA',
+                            card: '#FFFFFF',
+                            ink: '#111111',
+                            muted: '#6B6B70',
+                            accent: '#C85A32',
+                            accentSoft: '#FDF3EF',
+                            border: '#E8E8EC',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 24px -6px rgba(17, 17, 17, 0.05)',
+                        'elevated': '0 16px 40px -12px rgba(17, 17, 17, 0.10)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #FAFAFA;
+            color: #111111;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .glass-nav {
+            background: rgba(250, 250, 250, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+        }
+
+        /* Кастомный ползунок площади в стиле iOS */
+        input[type="range"].arch-range {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: #E5E5EA;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].arch-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #111111;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 10px rgba(17, 17, 17, 0.25);
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type="range"].arch-range::-webkit-slider-thumb:hover {
+            transform: scale(1.08);
+            background: #C85A32;
+        }
+        input[type="range"].arch-range::-moz-range-thumb {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #111111;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 10px rgba(17, 17, 17, 0.25);
+            cursor: pointer;
+        }
+
+        /* Плавное появление табов */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade {
+            animation: fadeUp 0.25s ease forwards;
+        }
+    </style>
 </head>
-<body>
-  <main class="card">
-    <h1>Привет, это мой сайт</h1>
-    <p>Страница работает на GitHub Pages и обновляется автоматически после каждого изменения в репозитории.</p>
-    <p>Отредактируйте файл index.html, чтобы изменить этот текст.</p>
-    <span class="tag">Опубликовано через GitHub Pages</span>
-  </main>
+<body class="selection:bg-arch-ink selection:text-white pb-24 lg:pb-0">
+
+    <!-- 1. ХЕДЕР -->
+    <header class="glass-nav fixed top-0 left-0 right-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Логотип -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <span class="w-7 h-7 rounded-lg bg-arch-ink text-white flex items-center justify-center transition-transform group-hover:scale-95">
+                    <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/>
+                        <path d="M2.5 8h5.5v5.5" stroke="#C85A32" stroke-width="1.8"/>
+                    </svg>
+                </span>
+                <span class="text-lg font-bold tracking-tight text-arch-ink">КВАДРАТ</span>
+            </a>
+
+            <!-- Навигация -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-arch-muted">
+                <a href="#calculator" class="hover:text-arch-ink transition-colors">Калькулятор</a>
+                <a href="#included" class="hover:text-arch-ink transition-colors">Что входит</a>
+                <a href="#stages" class="hover:text-arch-ink transition-colors">Этапы</a>
+                <a href="#reviews" class="hover:text-arch-ink transition-colors">Отзывы</a>
+            </nav>
+
+            <!-- CTA кнопка -->
+            <a href="#calculator" class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-arch-ink rounded-full hover:bg-arch-accent transition-colors active:scale-95">
+                Рассчитать смету
+            </a>
+        </div>
+    </header>
+
+    <main class="pt-28 sm:pt-36">
+        <!-- 2. HERO-БЛОК -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-20 sm:pb-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Левая часть: Оффер -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-arch-border shadow-soft mb-6">
+                        <span class="w-2 h-2 rounded-full bg-arch-accent"></span>
+                        <span class="text-xs font-medium text-arch-ink">Москва и МО · Свободная бригада с 12 числа</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-arch-ink leading-[1.06] mb-6">
+                        Ремонт квартир по фиксированной смете и срокам в договоре
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-arch-muted leading-relaxed max-w-xl mb-8">
+                        Рассчитайте точную стоимость работ, черновых материалов и сроки за 1 минуту. Без скрытых доплат в процессе — цена закрепляется до старта.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5 mb-12">
+                        <a href="#calculator" class="inline-flex items-center gap-2 px-7 py-4 text-sm sm:text-base font-semibold text-white bg-arch-ink rounded-full hover:bg-arch-accent transition-all active:scale-95 shadow-soft">
+                            Рассчитать смету онлайн
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                            </svg>
+                        </a>
+                        <a href="#included" class="inline-flex items-center px-6 py-4 text-sm sm:text-base font-medium text-arch-ink bg-white border border-arch-border rounded-full hover:border-arch-ink/30 transition-colors">
+                            Состав работ
+                        </a>
+                    </div>
+
+                    <!-- 3 конкретные метрики -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-arch-border">
+                        <div>
+                            <div class="text-xl font-bold text-arch-ink">3 года</div>
+                            <div class="text-xs text-arch-muted mt-0.5">Гарантия на все работы по договору</div>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-arch-ink">По факту</div>
+                            <div class="text-xs text-arch-muted mt-0.5">Поэтапная оплата после приёмки</div>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-arch-ink">Каждые 3 дня</div>
+                            <div class="text-xs text-arch-muted mt-0.5">Фото- и видеоотчёт в Telegram</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая часть: Аккуратная визуальная карточка примера готового расчёта -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border border-arch-border shadow-elevated relative overflow-hidden">
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-arch-border">
+                            <div>
+                                <div class="text-[11px] font-semibold uppercase tracking-wider text-arch-muted">Пример сметы №418</div>
+                                <div class="text-base font-bold text-arch-ink mt-0.5">ЖК «Символ» · 68 м²</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-arch-accentSoft text-arch-accent text-xs font-semibold">
+                                Сдан в срок
+                            </span>
+                        </div>
+
+                        <div class="space-y-3 text-sm mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-arch-muted">Тип объекта</span>
+                                <span class="font-medium text-arch-ink">Новостройка (бетон)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-arch-muted">Класс ремонта</span>
+                                <span class="font-medium text-arch-ink">Дизайнерский под ключ</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-arch-muted">Дизайн-проект</span>
+                                <span class="font-semibold text-arch-accent">В подарок (0 ₽)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-arch-muted">Срок реализации</span>
+                                <span class="font-medium text-arch-ink">11 недель (77 дней)</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-arch-bg rounded-2xl p-4 border border-arch-border space-y-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-xs text-arch-muted">Стоимость работ</span>
+                                <span class="text-xl font-bold text-arch-ink">1 564 000 ₽</span>
+                            </div>
+                            <div class="flex justify-between items-baseline text-xs">
+                                <span class="text-arch-muted">Черновые материалы</span>
+                                <span class="font-medium text-arch-ink">~490 000 ₽</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 flex items-center gap-2 text-xs text-arch-muted">
+                            <svg class="w-4 h-4 text-arch-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>Отклонение от сметы при сдаче: 0 ₽</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР РЕМОНТА -->
+        <section id="calculator" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 border-t border-arch-border">
+            <div class="mb-10 sm:mb-12">
+                <span class="text-xs font-semibold uppercase tracking-widest text-arch-accent">Онлайн-смета</span>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-arch-ink mt-2">
+                    Калькулятор стоимости ремонта
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Левая колонка: Настройки -->
+                <div class="lg:col-span-7 space-y-9">
+
+                    <!-- 3.1 Тип объекта (сегментированный переключатель) -->
+                    <div>
+                        <label class="block text-sm font-semibold text-arch-ink mb-3">1. Тип объекта</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 bg-[#EFEFF2] rounded-2xl" id="object-type-group">
+                            <button type="button" data-type="new" data-mult="1.0" data-label="Новостройка (бетон)"
+                                class="obj-btn py-3 px-4 rounded-xl text-sm font-semibold bg-white text-arch-ink shadow-soft transition-all">
+                                Новостройка (бетон)
+                            </button>
+                            <button type="button" data-type="secondary" data-mult="1.15" data-label="Вторичка (+демонтаж)"
+                                class="obj-btn py-3 px-4 rounded-xl text-sm font-medium text-arch-muted hover:text-arch-ink transition-all">
+                                Вторичка (+демонтаж)
+                            </button>
+                            <button type="button" data-type="whitebox" data-mult="0.82" data-label="White Box (предчистовая)"
+                                class="obj-btn py-3 px-4 rounded-xl text-sm font-medium text-arch-muted hover:text-arch-ink transition-all">
+                                White Box
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3.2 Площадь квартиры -->
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-arch-border shadow-soft">
+                        <div class="flex items-baseline justify-between mb-4">
+                            <label for="area-slider" class="text-sm font-semibold text-arch-ink">2. Площадь квартиры</label>
+                            <div class="flex items-baseline gap-1">
+                                <span id="area-value" class="text-3xl font-bold tracking-tight text-arch-ink">54</span>
+                                <span class="text-sm font-medium text-arch-muted">м²</span>
+                            </div>
+                        </div>
+                        <input type="range" id="area-slider" min="20" max="150" value="54" step="1" class="arch-range">
+                        <div class="flex justify-between text-xs text-arch-muted mt-2.5">
+                            <span>20 м²</span>
+                            <span class="text-arch-accent font-medium">65+ м² (Дизайн в подарок)</span>
+                            <span>150 м²</span>
+                        </div>
+                    </div>
+
+                    <!-- 3.3 Класс ремонта -->
+                    <div>
+                        <label class="block text-sm font-semibold text-arch-ink mb-3">3. Класс ремонта</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="class-group">
+                            <button type="button" data-class="cosmetic"
+                                class="class-btn text-left p-4 rounded-2xl border border-arch-border bg-white hover:border-arch-ink/40 transition-all">
+                                <div class="text-sm font-bold text-arch-ink">Косметический</div>
+                                <div class="text-xs text-arch-muted mt-1 leading-relaxed">Обновление отделки без сложных перепланировок</div>
+                                <div class="text-xs font-semibold text-arch-ink mt-3">от 9 500 ₽/м²</div>
+                            </button>
+                            <button type="button" data-class="capital"
+                                class="class-btn text-left p-4 rounded-2xl border-2 border-arch-ink bg-white shadow-soft transition-all">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-bold text-arch-ink">Капитальный</span>
+                                    <span class="w-2 h-2 rounded-full bg-arch-accent"></span>
+                                </div>
+                                <div class="text-xs text-arch-muted mt-1 leading-relaxed">Выравнивание стен, инженерия, плитка и чистовая</div>
+                                <div class="text-xs font-semibold text-arch-ink mt-3">от 15 500 ₽/м²</div>
+                            </button>
+                            <button type="button" data-class="design"
+                                class="class-btn text-left p-4 rounded-2xl border border-arch-border bg-white hover:border-arch-ink/40 transition-all">
+                                <div class="text-sm font-bold text-arch-ink">Дизайнерский</div>
+                                <div class="text-xs text-arch-muted mt-1 leading-relaxed">Сложный свет, скрытые двери, теневые профили</div>
+                                <div class="text-xs font-semibold text-arch-ink mt-3">от 23 000 ₽/м²</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3.4 Количество санузлов -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-2xl p-5 border border-arch-border">
+                        <div>
+                            <div class="text-sm font-semibold text-arch-ink">4. Количество санузлов</div>
+                            <div class="text-xs text-arch-muted mt-0.5">Каждый дополнительный санузел добавляет сантехнические работы</div>
+                        </div>
+                        <div class="flex items-center gap-2" id="bath-group">
+                            <button type="button" data-bath="1" class="bath-btn w-12 h-11 rounded-xl text-sm font-bold bg-arch-ink text-white transition-all">1</button>
+                            <button type="button" data-bath="2" class="bath-btn w-12 h-11 rounded-xl text-sm font-semibold bg-arch-bg text-arch-ink border border-arch-border hover:border-arch-ink/40 transition-all">2</button>
+                            <button type="button" data-bath="3" class="bath-btn w-12 h-11 rounded-xl text-sm font-semibold bg-arch-bg text-arch-ink border border-arch-border hover:border-arch-ink/40 transition-all">3</button>
+                        </div>
+                    </div>
+
+                    <!-- 3.5 Дополнительные опции -->
+                    <div>
+                        <label class="block text-sm font-semibold text-arch-ink mb-3">5. Дополнительные опции</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="options-list">
+                            <!-- Рендерится из JS -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Правая колонка: Липкая живая смета -->
+                <div class="lg:col-span-5 lg:sticky lg:top-24">
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border border-arch-border shadow-elevated">
+                        <div class="flex items-center justify-between pb-4 border-b border-arch-border">
+                            <h3 class="text-lg font-bold text-arch-ink">Живая смета</h3>
+                            <span id="summary-meta-badge" class="text-xs font-medium text-arch-muted bg-arch-bg px-3 py-1 rounded-full border border-arch-border">
+                                54 м² · Капитальный
+                            </span>
+                        </div>
+
+                        <!-- Основные цифры -->
+                        <div class="py-5 space-y-4 border-b border-arch-border">
+                            <div>
+                                <div class="text-xs font-medium text-arch-muted mb-1">Стоимость работ</div>
+                                <div id="summary-work-cost" class="text-3xl sm:text-4xl font-bold tracking-tight text-arch-ink">0 ₽</div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <div class="bg-arch-bg rounded-xl p-3.5 border border-arch-border">
+                                    <div class="text-[11px] text-arch-muted">Черновые материалы</div>
+                                    <div id="summary-materials-cost" class="text-sm font-bold text-arch-ink mt-0.5">~0 ₽</div>
+                                </div>
+                                <div class="bg-arch-bg rounded-xl p-3.5 border border-arch-border">
+                                    <div class="text-[11px] text-arch-muted">Срок ремонта</div>
+                                    <div id="summary-duration" class="text-sm font-bold text-arch-ink mt-0.5">0 недель</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- График поэтапной оплаты -->
+                        <div class="py-5 border-b border-arch-border">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-arch-muted mb-3">
+                                Поэтапная оплата (30 / 40 / 30)
+                            </div>
+                            <div class="space-y-2.5 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-arch-muted">1. Черновой этап (30%)</span>
+                                    <span id="tranche-1" class="font-semibold text-arch-ink">0 ₽</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-arch-muted">2. Инженерия и плитка (40%)</span>
+                                    <span id="tranche-2" class="font-semibold text-arch-ink">0 ₽</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-arch-muted">3. Финальная приёмка (30%)</span>
+                                    <span id="tranche-3" class="font-semibold text-arch-ink">0 ₽</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Выбранные доп. опции кратко -->
+                        <div id="summary-extras-wrap" class="py-4 border-b border-arch-border hidden">
+                            <div class="text-xs font-semibold text-arch-muted mb-2">Включённые опции:</div>
+                            <div id="summary-extras-list" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+
+                        <!-- Кнопка вызова модального окна -->
+                        <div class="pt-5">
+                            <button type="button" id="open-modal-btn"
+                                class="w-full py-4 px-6 text-sm font-semibold text-white bg-arch-ink rounded-2xl hover:bg-arch-accent transition-all active:scale-[0.98] shadow-soft">
+                                Зафиксировать смету и вызвать замерщика
+                            </button>
+                            <p class="text-[11px] text-center text-arch-muted mt-3">
+                                Выезд инженера-сметчика бесплатный. Финальная смета фиксируется в договоре.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ИНТЕРАКТИВНЫЙ БЛОК «ЧТО ВХОДИТ В ВЫБРАННЫЙ ТАРИФ» -->
+        <section id="included" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 border-t border-arch-border">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-arch-accent">Детализация</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-arch-ink mt-2">
+                        Что входит в выбранный тариф
+                    </h2>
+                </div>
+                <!-- Переключатель тарифов (синхронизирован с калькулятором) -->
+                <div class="inline-flex p-1 bg-[#EFEFF2] rounded-xl self-start">
+                    <button type="button" data-tab="cosmetic" class="tariff-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-arch-muted transition-all">Косметический</button>
+                    <button type="button" data-tab="capital" class="tariff-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-arch-ink shadow-soft transition-all">Капитальный</button>
+                    <button type="button" data-tab="design" class="tariff-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-arch-muted transition-all">Дизайнерский</button>
+                </div>
+            </div>
+
+            <div id="tariff-details-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 animate-fade">
+                <!-- Заполняется из JS -->
+            </div>
+        </section>
+
+        <!-- 5. БЛОК «КАК ПРОХОДИТ РЕМОНТ» (4 ШАГА) -->
+        <section id="stages" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 border-t border-arch-border">
+            <div class="mb-12">
+                <span class="text-xs font-semibold uppercase tracking-widest text-arch-accent">Прозрачный процесс</span>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-arch-ink mt-2">
+                    Как проходит ремонт
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Шаг 1 -->
+                <div class="bg-white rounded-3xl p-6 border border-arch-border shadow-soft flex flex-col justify-between">
+                    <div class="text-xs font-bold text-arch-accent mb-6">01 / ЗАМЕР</div>
+                    <div>
+                        <h3 class="text-lg font-bold text-arch-ink mb-2">Замер и точная смета</h3>
+                        <p class="text-sm text-arch-muted leading-relaxed">
+                            Инженер приезжает с лазерным уровнем, проверяет стены и за 24 часа готовит смету с точностью до рубля.
+                        </p>
+                    </div>
+                </div>
+                <!-- Шаг 2 -->
+                <div class="bg-white rounded-3xl p-6 border border-arch-border shadow-soft flex flex-col justify-between">
+                    <div class="text-xs font-bold text-arch-accent mb-6">02 / ДОГОВОР</div>
+                    <div>
+                        <h3 class="text-lg font-bold text-arch-ink mb-2">Фиксация цены и сроков</h3>
+                        <p class="text-sm text-arch-muted leading-relaxed">
+                            Подписываем договор с твёрдой ценой, календарным графиком и пеней за каждый день просрочки.
+                        </p>
+                    </div>
+                </div>
+                <!-- Шаг 3 -->
+                <div class="bg-white rounded-3xl p-6 border border-arch-border shadow-soft flex flex-col justify-between">
+                    <div class="text-xs font-bold text-arch-accent mb-6">03 / КОНТРОЛЬ</div>
+                    <div>
+                        <h3 class="text-lg font-bold text-arch-ink mb-2">Работы и фотоотчёты</h3>
+                        <p class="text-sm text-arch-muted leading-relaxed">
+                            Каждые 3 дня прораб присылает фото и видео в общий чат Telegram. Оплата только после приёмки этапа.
+                        </p>
+                    </div>
+                </div>
+                <!-- Шаг 4 -->
+                <div class="bg-white rounded-3xl p-6 border border-arch-border shadow-soft flex flex-col justify-between">
+                    <div class="text-xs font-bold text-arch-accent mb-6">04 / СДАЧА</div>
+                    <div>
+                        <h3 class="text-lg font-bold text-arch-ink mb-2">Клининг и приёмка</h3>
+                        <p class="text-sm text-arch-muted leading-relaxed">
+                            Проводим финальную уборку, подписываем акт приёмки и выдаём гарантийный сертификат на 3 года.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ОТЗЫВЫ -->
+        <section id="reviews" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 border-t border-arch-border">
+            <div class="mb-10">
+                <span class="text-xs font-semibold uppercase tracking-widest text-arch-accent">Репутация</span>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-arch-ink mt-2">
+                    Отзывы владельцев квартир
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white rounded-3xl p-6 border border-arch-border shadow-soft">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="font-bold text-sm text-arch-ink">Алексей М.</div>
+                        <span class="text-xs text-arch-muted">ЖК «ЗИЛАРТ» · 72 м²</span>
+                    </div>
+                    <p class="text-sm text-arch-muted leading-relaxed">
+                        «Самое приятное — смета не выросла ни на рубль. В калькуляторе вышло 1,62 млн, после замера зафиксировали 1,65 млн. Сдали на 4 дня раньше срока».
+                    </p>
+                </div>
+                <div class="bg-white rounded-3xl p-6 border border-arch-border shadow-soft">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="font-bold text-sm text-arch-ink">Елена К.</div>
+                        <span class="text-xs text-arch-muted">Вторичка · 48 м²</span>
+                    </div>
+                    <p class="text-sm text-arch-muted leading-relaxed">
+                        «Делали капитальный ремонт с полным демонтажом. На объект приезжала всего 4 раза — всё контролировала по фотоотчётам в Telegram. Плитка уложена идеально».
+                    </p>
+                </div>
+                <div class="bg-white rounded-3xl p-6 border border-arch-border shadow-soft">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="font-bold text-sm text-arch-ink">Дмитрий В.</div>
+                        <span class="text-xs text-arch-muted">White Box · 66 м²</span>
+                    </div>
+                    <p class="text-sm text-arch-muted leading-relaxed">
+                        «Заказывали дизайнерский ремонт, дизайн-проект реально сделали в подарок. Удобно, что оплата шла тремя понятными частями после приёмки каждого этапа».
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer class="border-t border-arch-border py-10 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-arch-muted">
+            <div class="font-bold text-base text-arch-ink">КВАДРАТ</div>
+            <div>Студия архитектурного ремонта квартир · Ежедневно 09:00–21:00</div>
+            <div>© 2026 Студия «КВАДРАТ»</div>
+        </div>
+    </footer>
+
+    <!-- НИЖНЯЯ ЗАКРЕПЛЁННАЯ ПАНЕЛЬ НА МОБИЛЬНЫХ -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-arch-border px-4 py-3 flex items-center justify-between gap-3 shadow-elevated">
+        <div>
+            <div class="text-[11px] text-arch-muted">Работы · <span id="mobile-bar-duration">0 нед.</span></div>
+            <div id="mobile-bar-total" class="text-lg font-bold text-arch-ink leading-tight">0 ₽</div>
+        </div>
+        <button type="button" id="mobile-open-modal-btn" class="px-5 py-3 text-xs font-semibold text-white bg-arch-ink rounded-xl active:scale-95">
+            Зафиксировать
+        </button>
+    </div>
+
+    <!-- 7. МОДАЛЬНОЕ ОКНО ЗАЯВКИ + ПРЕВЬЮ TELEGRAM ДЛЯ ПРОРАБА -->
+    <div id="lead-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/45 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-arch-border max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-xl sm:text-2xl font-bold text-arch-ink" id="modal-title">Фиксация сметы</h3>
+                <button type="button" id="close-modal-btn" class="p-2 rounded-full hover:bg-arch-bg text-arch-muted transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Шаг 1: Форма контактов -->
+            <form id="lead-form" class="space-y-4">
+                <p class="text-sm text-arch-muted">
+                    Оставьте контакты — инженер свяжется с вами в течение 15 минут, согласует время замера и закрепит текущий расчёт.
+                </p>
+
+                <div class="bg-arch-bg rounded-2xl p-4 border border-arch-border text-sm space-y-1.5">
+                    <div class="flex justify-between">
+                        <span class="text-arch-muted">Объект:</span>
+                        <span id="modal-summary-obj" class="font-semibold text-arch-ink"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-arch-muted">Работы:</span>
+                        <span id="modal-summary-cost" class="font-bold text-arch-accent"></span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-arch-muted mb-1.5">Ваше имя</label>
+                    <input type="text" id="lead-name" required placeholder="Например, Михаил"
+                        class="w-full px-4 py-3 text-sm bg-arch-bg rounded-xl border border-arch-border focus:outline-none focus:border-arch-ink transition-colors">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-arch-muted mb-1.5">Телефон или Telegram</label>
+                    <input type="text" id="lead-phone" required placeholder="+7 (999) 000-00-00"
+                        class="w-full px-4 py-3 text-sm bg-arch-bg rounded-xl border border-arch-border focus:outline-none focus:border-arch-ink transition-colors">
+                </div>
+
+                <button type="submit" class="w-full py-4 text-sm font-semibold text-white bg-arch-ink rounded-xl hover:bg-arch-accent transition-colors">
+                    Отправить заявку и закрепить смету
+                </button>
+            </form>
+
+            <!-- Шаг 2: Превью уведомления в Telegram для владельца / прораба -->
+            <div id="lead-success" class="hidden space-y-5">
+                <div class="flex items-center gap-3 p-4 rounded-2xl bg-arch-accentSoft text-arch-accent">
+                    <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <div class="text-sm font-medium">Заявка принята! Смета закреплена за вашим номером.</div>
+                </div>
+
+                <div class="bg-arch-bg rounded-2xl p-4 sm:p-5 border border-arch-border">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-arch-muted">
+                            Уведомление прорабу в Telegram (демо)
+                        </span>
+                        <button type="button" id="copy-tg-btn" class="text-xs font-semibold text-arch-accent hover:underline">
+                            Скопировать
+                        </button>
+                    </div>
+                    <pre id="tg-preview-text" class="text-xs font-mono text-arch-ink whitespace-pre-wrap leading-relaxed bg-white p-4 rounded-xl border border-arch-border"></pre>
+                </div>
+
+                <button type="button" id="done-modal-btn" class="w-full py-3.5 text-sm font-semibold text-white bg-arch-ink rounded-xl hover:bg-black/85 transition-colors">
+                    Готово
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. КОНФИГУРАЦИЯ И ДАННЫЕ КАЛЬКУЛЯТОРА
+        // ==========================================
+        const CLASSES = {
+            cosmetic: {
+                label: 'Косметический',
+                ratePerSqm: 9500,
+                materialsPerSqm: 3200,
+                daysPerSqm: 0.65,
+                minDays: 18,
+                included: [
+                    { title: 'Подготовка и стены', items: ['Демонтаж старых обоев и покрытий', 'Локальное шпаклевание и грунтовка', 'Поклейка обоев или покраска в 2 слоя'] },
+                    { title: 'Пол и потолок', items: ['Укладка ламината / кварцвинила', 'Монтаж плинтусов и порожков', 'Натяжной матовый потолок с профилем'] },
+                    { title: 'Электрика и свет', items: ['Замена розеток и выключателей', 'Установка люстр и точечных светильников', 'Финальная уборка после работ'] }
+                ]
+            },
+            capital: {
+                label: 'Капитальный',
+                ratePerSqm: 15500,
+                materialsPerSqm: 5800,
+                daysPerSqm: 1.05,
+                minDays: 35,
+                included: [
+                    { title: 'Черновые работы', items: ['Механизированная штукатурка по маякам', 'Полусухая стяжка пола по уровню', 'Гидроизоляция мокрых зон'] },
+                    { title: 'Инженерия и санузел', items: ['Разводка труб водоснабжения (Rehau)', 'Укладка керамогранита и запил под 45°', 'Установка инсталляции и сантехники'] },
+                    { title: 'Чистовая отделка', items: ['Шпаклевание под покраску / стеклохолст', 'Укладка инженерной доски или кварцвинила', 'Монтаж дверей, розеток и освещения'] }
+                ]
+            },
+            design: {
+                label: 'Дизайнерский под ключ',
+                ratePerSqm: 23000,
+                materialsPerSqm: 7900,
+                daysPerSqm: 1.35,
+                minDays: 50,
+                included: [
+                    { title: 'Архитектура и узлы', items: ['Монтаж дверей скрытого типа (Invisible)', 'Теневые профили и парящие потолки', 'Идеальная геометрия стен под покраску Q4'] },
+                    { title: 'Сложная инженерия', items: ['Сборка электрощита с защитой от скачков', 'Трековое освещение и мастер-выключатель', 'Скрытые люки и встроенные смесители'] },
+                    { title: 'Авторский контроль', items: ['Работа строго по 3D-визуализациям', 'Комплектация чистовых материалов', 'Профессиональный клининг перед заездом'] }
+                ]
+            }
+        };
+
+        const EXTRA_OPTIONS = [
+            { id: 'design_project', title: 'Дизайн-проект', desc: 'Планировка, 3D-визуализация и чертежи', priceType: 'perSqm', value: 2500 },
+            { id: 'electrics', title: 'Замена электрики и щитка', desc: 'Новая трассировка кабеля + сборка щита ABB', priceType: 'perSqm', value: 1600 },
+            { id: 'warm_floor', title: 'Тёплый пол (санузел + кухня)', desc: 'Нагревательные маты + терморегуляторы', priceType: 'fixed', value: 24000 },
+            { id: 'soundproof', title: 'Шумоизоляция стен', desc: 'Каркасная звукоизоляция спальни и смежных стен', priceType: 'perSqm', value: 1400 },
+            { id: 'materials_supply', title: 'Закупка черновых материалов', desc: 'Доставка, подъём и отчётность по чекам', priceType: 'fixed', value: 19000 }
+        ];
+
+        const EXTRA_BATH_COST = 48000;
+
+        // Текущее состояние
+        const state = {
+            objectType: 'new',
+            objectLabel: 'Новостройка (бетон)',
+            objectMult: 1.0,
+            area: 54,
+            repairClass: 'capital',
+            bathrooms: 1,
+            selectedOptions: new Set(['electrics']),
+            displayedWorkCost: 0
+        };
+
+        const formatRub = (n) => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+
+        // Проверка условия «Дизайн-проект в подарок»
+        const isDesignFree = () => state.area >= 65 && state.repairClass === 'design';
+
+        function getOptionPrice(opt) {
+            if (opt.id === 'design_project' && isDesignFree()) return 0;
+            return opt.priceType === 'perSqm' ? opt.value * state.area : opt.value;
+        }
+
+        // ==========================================
+        // 2. РАСЧЁТ И РЕНДЕРИНГ
+        // ==========================================
+        function calculate() {
+            const cls = CLASSES[state.repairClass];
+            const baseWork = state.area * cls.ratePerSqm * state.objectMult;
+            const bathWork = (state.bathrooms - 1) * EXTRA_BATH_COST;
+
+            let optionsWork = 0;
+            const activeOptionLabels = [];
+
+            EXTRA_OPTIONS.forEach(opt => {
+                if (state.selectedOptions.has(opt.id)) {
+                    const price = getOptionPrice(opt);
+                    optionsWork += price;
+                    activeOptionLabels.push(
+                        opt.id === 'design_project' && isDesignFree()
+                            ? `${opt.title} (в подарок 0 ₽)`
+                            : `${opt.title} (+${formatRub(price)})`
+                    );
+                }
+            });
+
+            const totalWork = Math.round((baseWork + bathWork + optionsWork) / 500) * 500;
+            const materialsCost = Math.round((state.area * cls.materialsPerSqm * (state.objectType === 'whitebox' ? 0.75 : 1)) / 1000) * 1000;
+
+            const rawDays = Math.max(cls.minDays, Math.round(state.area * cls.daysPerSqm * (state.objectType === 'secondary' ? 1.12 : 1)));
+            const weeks = Math.max(2, Math.round(rawDays / 7));
+
+            return {
+                totalWork,
+                materialsCost,
+                days: rawDays,
+                weeks,
+                tranche1: Math.round(totalWork * 0.3),
+                tranche2: Math.round(totalWork * 0.4),
+                tranche3: totalWork - Math.round(totalWork * 0.3) - Math.round(totalWork * 0.4),
+                activeOptionLabels
+            };
+        }
+
+        function renderOptions() {
+            const container = document.getElementById('options-list');
+            container.innerHTML = '';
+
+            EXTRA_OPTIONS.forEach(opt => {
+                const isSelected = state.selectedOptions.has(opt.id);
+                const freeGift = opt.id === 'design_project' && isDesignFree();
+                const price = getOptionPrice(opt);
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `text-left p-4 rounded-2xl border transition-all flex items-start justify-between gap-3 ${
+                    isSelected
+                        ? 'bg-white border-2 border-arch-ink shadow-soft'
+                        : 'bg-white border-arch-border hover:border-arch-ink/40'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-colors ${
+                            isSelected ? 'bg-arch-ink text-white' : 'bg-arch-bg border border-arch-border'
+                        }">
+                            ${isSelected ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                        </span>
+                        <div>
+                            <div class="text-sm font-semibold text-arch-ink leading-snug">${opt.title}</div>
+                            <div class="text-xs text-arch-muted mt-0.5 leading-snug">${opt.desc}</div>
+                            <div class="mt-2">
+                                ${freeGift
+                                    ? '<span class="inline-block px-2 py-0.5 rounded-full bg-arch-accentSoft text-arch-accent text-[11px] font-bold">В подарок 0 ₽</span>'
+                                    : `<span class="text-xs font-semibold text-arch-ink">+${formatRub(price)}</span>`
+                                }
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    if (state.selectedOptions.has(opt.id)) {
+                        state.selectedOptions.delete(opt.id);
+                    } else {
+                        state.selectedOptions.add(opt.id);
+                    }
+                    renderOptions();
+                    updateUI();
+                });
+
+                container.appendChild(card);
+            });
+        }
+
+        // Плавная анимация суммы
+        let animId = null;
+        function animateWorkCost(target) {
+            const el = document.getElementById('summary-work-cost');
+            const mobileEl = document.getElementById('mobile-bar-total');
+            const start = state.displayedWorkCost;
+            const startTime = performance.now();
+            const duration = 240;
+
+            if (animId) cancelAnimationFrame(animId);
+            function frame(now) {
+                const p = Math.min((now - startTime) / duration, 1);
+                const ease = 1 - Math.pow(1 - p, 3);
+                const val = start + (target - start) * ease;
+                const formatted = formatRub(val);
+                el.textContent = formatted;
+                mobileEl.textContent = formatted;
+                if (p < 1) {
+                    animId = requestAnimationFrame(frame);
+                } else {
+                    state.displayedWorkCost = target;
+                }
+            }
+            animId = requestAnimationFrame(frame);
+        }
+
+        function updateUI() {
+            // Автоматически активируем подарок, если пользователь выполнил условие
+            if (isDesignFree()) {
+                state.selectedOptions.add('design_project');
+            }
+
+            const calc = calculate();
+            const cls = CLASSES[state.repairClass];
+
+            document.getElementById('area-value').textContent = state.area;
+            document.getElementById('summary-meta-badge').textContent = `${state.area} м² · ${cls.label}`;
+
+            animateWorkCost(calc.totalWork);
+            document.getElementById('summary-materials-cost').textContent = `~${formatRub(calc.materialsCost)}`;
+            document.getElementById('summary-duration').textContent = `${calc.weeks} нед. (${calc.days} дн.)`;
+            document.getElementById('mobile-bar-duration').textContent = `${calc.weeks} нед.`;
+
+            document.getElementById('tranche-1').textContent = formatRub(calc.tranche1);
+            document.getElementById('tranche-2').textContent = formatRub(calc.tranche2);
+            document.getElementById('tranche-3').textContent = formatRub(calc.tranche3);
+
+            // Список опций в смете
+            const extrasWrap = document.getElementById('summary-extras-wrap');
+            const extrasList = document.getElementById('summary-extras-list');
+            if (calc.activeOptionLabels.length > 0) {
+                extrasWrap.classList.remove('hidden');
+                extrasList.innerHTML = calc.activeOptionLabels.map(lbl => `
+                    <span class="px-2.5 py-1 rounded-lg bg-arch-bg border border-arch-border text-[11px] font-medium text-arch-ink">${lbl}</span>
+                `).join('');
+            } else {
+                extrasWrap.classList.add('hidden');
+            }
+
+            renderOptions();
+        }
+
+        // Рендер блока «Что входит в выбранный тариф»
+        function renderTariffDetails(classKey) {
+            const grid = document.getElementById('tariff-details-grid');
+            const data = CLASSES[classKey].included;
+
+            document.querySelectorAll('.tariff-tab').forEach(tab => {
+                const active = tab.dataset.tab === classKey;
+                tab.className = active
+                    ? 'tariff-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-arch-ink shadow-soft transition-all'
+                    : 'tariff-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-arch-muted hover:text-arch-ink transition-all';
+            });
+
+            grid.innerHTML = data.map(group => `
+                <div class="bg-white rounded-3xl p-6 border border-arch-border shadow-soft animate-fade">
+                    <h3 class="text-base font-bold text-arch-ink mb-4">${group.title}</h3>
+                    <ul class="space-y-3">
+                        ${group.items.map(item => `
+                            <li class="flex items-start gap-2.5 text-sm text-arch-muted leading-snug">
+                                <svg class="w-4 h-4 text-arch-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span>${item}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 3. ОБРАБОТЧИКИ СОБЫТИЙ
+        // ==========================================
+        // Тип объекта
+        document.querySelectorAll('.obj-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.obj-btn').forEach(b => {
+                    b.className = 'obj-btn py-3 px-4 rounded-xl text-sm font-medium text-arch-muted hover:text-arch-ink transition-all';
+                });
+                btn.className = 'obj-btn py-3 px-4 rounded-xl text-sm font-semibold bg-white text-arch-ink shadow-soft transition-all';
+                state.objectType = btn.dataset.type;
+                state.objectLabel = btn.dataset.label;
+                state.objectMult = parseFloat(btn.dataset.mult);
+                updateUI();
+            });
+        });
+
+        // Ползунок площади
+        document.getElementById('area-slider').addEventListener('input', (e) => {
+            state.area = parseInt(e.target.value, 10);
+            updateUI();
+        });
+
+        // Класс ремонта
+        document.querySelectorAll('.class-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.class-btn').forEach(b => {
+                    b.className = 'class-btn text-left p-4 rounded-2xl border border-arch-border bg-white hover:border-arch-ink/40 transition-all';
+                });
+                btn.className = 'class-btn text-left p-4 rounded-2xl border-2 border-arch-ink bg-white shadow-soft transition-all';
+                state.repairClass = btn.dataset.class;
+                updateUI();
+                renderTariffDetails(state.repairClass);
+            });
+        });
+
+        // Количество санузлов
+        document.querySelectorAll('.bath-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.bath-btn').forEach(b => {
+                    b.className = 'bath-btn w-12 h-11 rounded-xl text-sm font-semibold bg-arch-bg text-arch-ink border border-arch-border hover:border-arch-ink/40 transition-all';
+                });
+                btn.className = 'bath-btn w-12 h-11 rounded-xl text-sm font-bold bg-arch-ink text-white transition-all';
+                state.bathrooms = parseInt(btn.dataset.bath, 10);
+                updateUI();
+            });
+        });
+
+        // Вкладки состава работ
+        document.querySelectorAll('.tariff-tab').forEach(tab => {
+            tab.addEventListener('click', () => renderTariffDetails(tab.dataset.tab));
+        });
+
+        // ==========================================
+        // 4. МОДАЛЬНОЕ ОКНО И TELEGRAM-ПРЕВЬЮ
+        // ==========================================
+        const modal = document.getElementById('lead-modal');
+        const leadForm = document.getElementById('lead-form');
+        const leadSuccess = document.getElementById('lead-success');
+
+        function openModal() {
+            const calc = calculate();
+            document.getElementById('modal-summary-obj').textContent = `${state.objectLabel}, ${state.area} м²`;
+            document.getElementById('modal-summary-cost').textContent = formatRub(calc.totalWork);
+            leadForm.classList.remove('hidden');
+            leadSuccess.classList.add('hidden');
+            document.getElementById('modal-title').textContent = 'Фиксация сметы';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('open-modal-btn').addEventListener('click', openModal);
+        document.getElementById('mobile-open-modal-btn').addEventListener('click', openModal);
+        document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+        document.getElementById('done-modal-btn').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+        leadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const calc = calculate();
+            const name = document.getElementById('lead-name').value.trim();
+            const phone = document.getElementById('lead-phone').value.trim();
+            const cls = CLASSES[state.repairClass];
+
+            const optionsListText = calc.activeOptionLabels.length > 0
+                ? calc.activeOptionLabels.map(o => `  • ${o}`).join('\n')
+                : '  • Без доп. опций';
+
+            const tgMessage =
+`🏗 НОВАЯ ЗАЯВКА НА ЗАМЕР · КВАДРАТ
+
+👤 Клиент: ${name}
+📞 Контакт: ${phone}
+
+📐 Параметры объекта:
+  • Тип: ${state.objectLabel}
+  • Площадь: ${state.area} м²
+  • Класс: ${cls.label}
+  • Санузлов: ${state.bathrooms}
+
+🧩 Опции:
+${optionsListText}
+
+💰 Работы: ${formatRub(calc.totalWork)}
+🧱 Черновые (ориентир): ~${formatRub(calc.materialsCost)}
+⏱ Срок: ${calc.weeks} нед. (${calc.days} дн.)
+💳 График: ${formatRub(calc.tranche1)} / ${formatRub(calc.tranche2)} / ${formatRub(calc.tranche3)}`;
+
+            document.getElementById('tg-preview-text').textContent = tgMessage;
+            document.getElementById('modal-title').textContent = 'Заявка отправлена';
+            leadForm.classList.add('hidden');
+            leadSuccess.classList.remove('hidden');
+        });
+
+        // Копирование текста заявки
+        document.getElementById('copy-tg-btn').addEventListener('click', (e) => {
+            const text = document.getElementById('tg-preview-text').textContent;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                e.target.textContent = 'Скопировано ✓';
+                setTimeout(() => e.target.textContent = 'Скопировать', 2000);
+            } catch (err) {
+                e.target.textContent = 'Ошибка';
+            }
+            document.body.removeChild(ta);
+        });
+
+        // Первичная инициализация
+        updateUI();
+        renderTariffDetails(state.repairClass);
+    </script>
 </body>
 </html>
